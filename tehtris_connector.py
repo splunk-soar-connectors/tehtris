@@ -57,7 +57,9 @@ class TehtrisConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, {})
 
         return RetVal(
-            action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"),
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
             None,
         )
 
@@ -97,7 +99,9 @@ class TehtrisConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -185,7 +189,9 @@ class TehtrisConnector(BaseConnector):
 
         params = {"fromDate": t}
         # make rest call
-        ret_val, _response = self._make_rest_call(TEHTRIS_GET_EVENTS_ENDPOINT, action_result, params=params, headers=None)
+        ret_val, _response = self._make_rest_call(
+            TEHTRIS_GET_EVENTS_ENDPOINT, action_result, params=params, headers=None
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -446,7 +452,9 @@ class TehtrisConnector(BaseConnector):
         # Sending uuid to isolation
         data = {"edrUuidList": uuid_list, "tags": tag}
 
-        ret_val, response = self._make_rest_call(TEHTRIS_PUT_TAG, action_result, json=data, headers=None, method="put")
+        ret_val, response = self._make_rest_call(
+            TEHTRIS_PUT_TAG, action_result, json=data, headers=None, method="put"
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
