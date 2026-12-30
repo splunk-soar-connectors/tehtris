@@ -31,7 +31,7 @@ from bs4 import BeautifulSoup
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from tehtris_consts import *
+import tehtris_consts as consts
 
 
 class RetVal(tuple):
@@ -190,7 +190,7 @@ class TehtrisConnector(BaseConnector):
         params = {"fromDate": t}
         # make rest call
         ret_val, _response = self._make_rest_call(
-            TEHTRIS_GET_EVENTS_ENDPOINT, action_result, params=params, headers=None
+            consts.TEHTRIS_GET_EVENTS_ENDPOINT, action_result, params=params, headers=None
         )
 
         if phantom.is_fail(ret_val):
@@ -227,7 +227,7 @@ class TehtrisConnector(BaseConnector):
         fetched_all_events = False
         while not fetched_all_events:
             ret_val, response = self._make_rest_call(
-                TEHTRIS_GET_EVENTS_ENDPOINT,
+                consts.TEHTRIS_GET_EVENTS_ENDPOINT,
                 action_result,
                 params=params,
                 headers=None,
@@ -264,7 +264,7 @@ class TehtrisConnector(BaseConnector):
         params = {"hostname": hostname}
 
         ret_val, response = self._make_rest_call(
-            TEHTRIS_GET_INVENTORY_ENDPOINT,
+            consts.TEHTRIS_GET_INVENTORY_ENDPOINT,
             action_result,
             params=params,
             headers=None,
@@ -286,7 +286,7 @@ class TehtrisConnector(BaseConnector):
         params = {"isolationAction": "enable"}
 
         ret_val, response = self._make_rest_call(
-            TEHTRIS_POST_FOR_ISOLATION_ENDPOINT.format(appliance_id, uuid),
+            consts.TEHTRIS_POST_FOR_ISOLATION_ENDPOINT.format(appliance_id, uuid),
             action_result,
             params=params,
             headers=None,
@@ -316,7 +316,7 @@ class TehtrisConnector(BaseConnector):
         params = {"hostname": hostname}
 
         ret_val, response = self._make_rest_call(
-            TEHTRIS_GET_INVENTORY_ENDPOINT,
+            consts.TEHTRIS_GET_INVENTORY_ENDPOINT,
             action_result,
             params=params,
             headers=None,
@@ -337,7 +337,7 @@ class TehtrisConnector(BaseConnector):
         params = {"isolationAction": "disable"}
 
         ret_val, response = self._make_rest_call(
-            TEHTRIS_POST_FOR_ISOLATION_ENDPOINT.format(appliance_id, uuid),
+            consts.TEHTRIS_POST_FOR_ISOLATION_ENDPOINT.format(appliance_id, uuid),
             action_result,
             params=params,
             headers=None,
@@ -373,7 +373,7 @@ class TehtrisConnector(BaseConnector):
         params = {"hostname": hostname}
 
         ret_val, response = self._make_rest_call(
-            TEHTRIS_GET_INVENTORY_ENDPOINT,
+            consts.TEHTRIS_GET_INVENTORY_ENDPOINT,
             action_result,
             params=params,
             headers=None,
@@ -399,7 +399,7 @@ class TehtrisConnector(BaseConnector):
         }
 
         ret_val, response = self._make_rest_call(
-            TEHTRIS_GET_PROCESSES_TREE.format(appliance_id, uuid),
+            consts.TEHTRIS_GET_PROCESSES_TREE.format(appliance_id, uuid),
             action_result,
             params=params,
             headers=None,
@@ -431,7 +431,7 @@ class TehtrisConnector(BaseConnector):
         params = {"hostname": hostname}
 
         ret_val, response = self._make_rest_call(
-            TEHTRIS_GET_INVENTORY_ENDPOINT,
+            consts.TEHTRIS_GET_INVENTORY_ENDPOINT,
             action_result,
             params=params,
             headers=None,
@@ -453,7 +453,7 @@ class TehtrisConnector(BaseConnector):
         data = {"edrUuidList": uuid_list, "tags": tag}
 
         ret_val, response = self._make_rest_call(
-            TEHTRIS_PUT_TAG, action_result, json=data, headers=None, method="put"
+            consts.TEHTRIS_PUT_TAG, action_result, json=data, headers=None, method="put"
         )
 
         if phantom.is_fail(ret_val):
@@ -482,7 +482,7 @@ class TehtrisConnector(BaseConnector):
             params = {"hostname": hostname}
 
             ret_val, response = self._make_rest_call(
-                TEHTRIS_GET_INVENTORY_ENDPOINT,
+                consts.TEHTRIS_GET_INVENTORY_ENDPOINT,
                 action_result,
                 params=params,
                 headers=None,
@@ -514,7 +514,7 @@ class TehtrisConnector(BaseConnector):
         }
 
         ret_val, response = self._make_rest_call(
-            TEHTRIS_POST_APP_POLICY,
+            consts.TEHTRIS_POST_APP_POLICY,
             action_result,
             params=None,
             json=body,
