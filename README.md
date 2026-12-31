@@ -1,7 +1,7 @@
 # Tehtris
 
 Publisher: Splunk <br>
-Connector Version: 1.0.1 <br>
+Connector Version: 1.0.2 <br>
 Product Vendor: Tehtris <br>
 Product Name: Tehtris <br>
 Minimum Product Version: 7.0.0
