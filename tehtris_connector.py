@@ -25,7 +25,6 @@ import time
 import phantom.app as phantom
 
 # Usage of the consts file is recommended
-# from tehtris_consts import *
 import requests
 from bs4 import BeautifulSoup
 from phantom.action_result import ActionResult
@@ -204,7 +203,6 @@ class TehtrisConnector(BaseConnector):
         return action_result.set_status(phantom.APP_SUCCESS)
 
         # For now return Error with a message, in case of success we don't set the message, but use the summary
-        # return action_result.set_status(phantom.APP_ERROR, "Action not yet implemented")
 
     def _handle_get_events(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
@@ -470,7 +468,6 @@ class TehtrisConnector(BaseConnector):
 
     def _handle_create_app_policy(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
-        # policy_name = param.get('policy_name')
         sha256 = param.get("sha256").strip(" ").split(",")
         hostnames = param.get("hostnames").strip(" ").split(",")
         order = param.get("order")
